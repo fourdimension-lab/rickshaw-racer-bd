@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1E4D3B">
+  <title>Rickshaw Racer BD – Play the 90s Bangladesh Racing Game</title>
+  <meta name="description" content="Experience the nostalgia of 1990s Bangladesh in Rickshaw Racer BD. Drive a traditional rickshaw, avoid traffic, collect Taka coins, and explore vintage streets in this free arcade game.">
+  <meta name="keywords" content="Rickshaw Racer BD, Bangladesh game, 90s Bangladesh, arcade racing game, HTML5 game, Old Dhaka, rickshaw game">
+  <link rel="canonical" href="https://sakib.bond/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rickshaw Racer BD — 90s Street Rush">
+  <meta property="og:description" content="ফিরে চলো নব্বইয়ের বাংলাদেশে! Ride a hand-painted cycle rickshaw through Old Dhaka, green villages, bazaars, rainy streets, and retro highways.">
+  <meta property="og:url" content="https://sakib.bond/">
+  <meta property="og:image" content="assets/icons/logo.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rickshaw Racer BD — 90s Street Rush">
+  <meta name="twitter:description" content="Ride Through the Golden Days of Bangladesh in this nostalgic 90s arcade racing game.">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/favicon.svg">
+
+  <!-- Bangla Nostalgic Poster + Rounded Arcade Fonts (graceful system fallback if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- Subtle vintage film grain overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen" role="status" aria-live="polite">
+    <div class="loading-card">
+      <img src="assets/icons/logo.svg" alt="Rickshaw Racer BD" class="loading-logo">
+      <p class="loading-tagline" data-i18n="tagline">ফিরে চলো নব্বইয়ের বাংলাদেশে!</p>
+      <div class="loading-wheel-track" aria-hidden="true">
+        <div class="loading-wheel-spinner">
+          <svg viewBox="0 0 48 48" width="44" height="44">
+            <circle cx="24" cy="24" r="19" fill="none" stroke="#1E4D3B" stroke-width="4"/>
+            <circle cx="24" cy="24" r="14" fill="none" stroke="#D99B26" stroke-width="2" stroke-dasharray="4 4"/>
+            <line x1="24" y1="5" x2="24" y2="43" stroke="#1E4D3B" stroke-width="2"/>
+            <line x1="5" y1="24" x2="43" y2="24" stroke="#1E4D3B" stroke-width="2"/>
+            <line x1="10.5" y1="10.5" x2="37.5" y2="37.5" stroke="#1E4D3B" stroke-width="1.5"/>
+            <line x1="37.5" y1="10.5" x2="10.5" y2="37.5" stroke="#1E4D3B" stroke-width="1.5"/>
+            <circle cx="24" cy="24" r="4.5" fill="#B8402F" stroke="#F4E7CE" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+      <div class="loading-bar-wrap">
+        <div id="loading-bar-fill" class="loading-bar-fill"></div>
+      </div>
+      <span class="loading-status" data-i18n="loading">রাস্তা সাজানো হচ্ছে...</span>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="app" class="app-shell">
+    <!-- Full-bleed Game Canvas Stage (also renders animated live diorama on menu!) -->
+    <main class="stage-wrap" id="stage-wrap">
+      <canvas id="game-canvas" aria-label="Rickshaw Racer BD game canvas"></canvas>
+
+      <!-- Desktop Side Info Panel (only shown >= 1200px during gameplay/menu) -->
+      <aside class="side-panel side-panel-left" aria-label="Game status">
+        <div class="enamel-mini-card">
+          <div class="mini-card-label" data-i18n="modeLabel">খেলার ধরন</div>
+          <div class="mini-card-value" id="side-mode-name">অবিরাম যাত্রা</div>
+        </div>
+        <div class="enamel-mini-card">
+          <div class="mini-card-label" data-i18n="areaLabel">এলাকা</div>
+          <div class="mini-card-value" id="side-env-name">পুরান ঢাকা</div>
+          <div class="mini-card-sub" id="side-env-sub">Old Dhaka</div>
+        </div>
+        <div class="enamel-mini-card">
+          <div class="mini-card-label" data-i18n="selectedRide">নির্বাচিত রিকশা</div>
+          <canvas id="side-skin-preview" width="140" height="86" class="side-skin-canvas"></canvas>
+          <div class="mini-card-sub" id="side-skin-name">ঢাকা ক্লাসিক</div>
+        </div>
+      </aside>
+
+      <aside class="side-panel side-panel-right" aria-label="Controls and records">
+        <div class="enamel-mini-card">
+          <div class="mini-card-label" data-i18n="bestScore">সর্বোচ্চ স্কোর</div>
+          <div class="mini-card-value accent-gold" id="side-best-score">0</div>
+          <div class="mini-card-sub"><span data-i18n="bestDistance">সর্বোচ্চ দূরত্ব</span>: <span id="side-best-dist">0m</span></div>
+        </div>
+        <div class="enamel-mini-card">
+          <div class="mini-card-label" data-i18n="controlsLabel">নিয়ন্ত্রণ</div>
+          <ul class="mini-controls-list">
+            <li><kbd>A</kbd> / <kbd>←</kbd> <kbd>D</kbd> / <kbd>→</kbd> <span data-i18n="controlsLabel">স্টিয়ার</span></li>
+            <li><kbd>W</kbd> / <kbd>↑</kbd> <span data-i18n="boostLabel">টান!</span> • <kbd>S</kbd> / <kbd>↓</kbd></li>
+            <li><kbd>B</kbd> <span data-i18n="ringBell">বেল</span> • <kbd>H</kbd> <span data-i18n="hornLabel">হর্ন</span></li>
+            <li><kbd>Space</kbd> / <kbd>Esc</kbd> <span data-i18n="pause">বিরতি</span></li>
+          </ul>
+        </div>
+        <button type="button" class="btn-side-fullscreen" id="btn-desktop-fullscreen" data-i18n="fullscreen">ফুলস্ক্রিন</button>
+      </aside>
+
+      <!-- MAIN MENU OVERLAY -->
+      <section id="menu-screen" class="screen-overlay menu-screen active" aria-label="Main Menu">
+        <div class="menu-topbar">
+          <div class="stat-pill" title="Best Score">
+            <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
+              <path d="M12 2l2.9 6.1L21.5 9l-4.8 4.6 1.2 6.6L12 17l-5.9 3.2 1.2-6.6L2.5 9l6.6-.9z" fill="#F2C94C" stroke="#1E4D3B" stroke-width="1.6"/>
+            </svg>
+            <span class="stat-pill-label" data-i18n="bestScore">সর্বোচ্চ স্কোর</span>
+            <strong id="menu-best-score">0</strong>
+          </div>
+          <div class="stat-pill stat-pill-coins" title="Total Coins">
+            <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" fill="#F2C94C" stroke="#7A4F10" stroke-width="2"/>
+              <circle cx="12" cy="12" r="6.2" fill="none" stroke="#B87A14" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+              <text x="12" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#7A4F10">৳</text>
+            </svg>
+            <strong id="menu-total-coins">0</strong>
+          </div>
+          <div class="menu-topbar-actions">
+            <button type="button" class="icon-btn" id="btn-fullscreen-menu" aria-label="Fullscreen" title="Fullscreen">
+              <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
+                <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" id="btn-quick-lang" aria-label="Switch Language" title="বাংলা / English">
+              <span id="quick-lang-label">EN</span>
+            </button>
+            <button type="button" class="icon-btn" id="btn-quick-sound" aria-label="Toggle Sound" title="Sound">
+              <svg id="icon-sound-on" viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
+                <path d="M11 5L6 9H3v6h3l5 4V5z" fill="#F4E7CE" stroke="#1E4D3B" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" fill="none" stroke="#F4E7CE" stroke-width="1.9" stroke-linecap="round"/>
+              </svg>
+              <svg id="icon-sound-off" viewBox="0 0 24 24" class="icon-svg hidden" aria-hidden="true">
+                <path d="M11 5L6 9H3v6h3l5 4V5z" fill="#E5D2AE" stroke="#1E4D3B" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="#F2C94C" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-center-card">
+          <div class="menu-hero-brand">
+            <img src="assets/icons/logo.svg" alt="Rickshaw Racer BD — 90s Street Rush" class="menu-logo">
+            <p class="menu-tagline" data-i18n="tagline">ফিরে চলো নব্বইয়ের বাংলাদেশে!</p>
+          </div>
+
+          <div class="menu-rickshaw-badge">
+            <button type="button" class="menu-quote-bubble" id="menu-quote-bubble" aria-label="Tap for funny Dhaka quote">
+              মামা, গুলিস্তান যাবেন? ভাড়া কিন্তু ডাবল!
+            </button>
+            <canvas id="menu-rickshaw-preview" width="260" height="122"></canvas>
+            <span class="menu-skin-ribbon" id="menu-selected-skin-label">ঢাকা ক্লাসিক</span>
+          </div>
+
+          <button type="button" class="daily-challenge-pill" id="btn-challenges">
+            <svg viewBox="0 0 24 24" class="icon-svg" width="18" height="18" aria-hidden="true">
+              <path d="M7 4h10v5a5 5 0 01-10 0V4z" fill="#F2C94C"/>
+              <path d="M7 6H4.5a2 2 0 000 4H7M17 6h2.5a2 2 0 010 4H17M12 14v4M8.5 19h7" fill="none" stroke="#F2C94C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-i18n="challengesTitle">আজকের মজার চ্যালেঞ্জ</span>
+            <strong id="menu-challenge-count">0/3</strong>
+            <span class="claim-dot hidden" id="menu-challenge-dot" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="daily-challenge-pill lb-menu-pill" id="btn-leaderboard">
+            <svg viewBox="0 0 24 24" class="icon-svg" width="18" height="18" aria-hidden="true">
+              <rect x="4" y="11" width="4.5" height="9" rx="1" fill="#F2C94C"/>
+              <rect x="9.75" y="5" width="4.5" height="15" rx="1" fill="#7CE6DC"/>
+              <rect x="15.5" y="14" width="4.5" height="6" rx="1" fill="#F4E7CE"/>
+            </svg>
+            <span data-i18n="lbTitle">বাংলাদেশ লিডারবোর্ড</span>
+            <strong id="menu-district-chip">ঢাকা</strong>
+          </button>
+
+          <div class="menu-actions-primary">
+            <button type="button" class="btn-vintage btn-play" id="btn-play">
+              <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+                <path d="M7 5l13 7-13 7V5z" fill="currentColor"/>
+              </svg>
+              <span data-i18n="play">খেলা শুরু</span>
+            </button>
+          </div>
+
+          <div class="menu-actions-grid">
+            <button type="button" class="btn-vintage btn-secondary" id="btn-modes">
+              <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+              <span data-i18n="modes">গেম মোড</span>
+            </button>
+            <button type="button" class="btn-vintage btn-secondary" id="btn-garage">
+              <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+                <path d="M4 11l8-6 8 6v8H4v-8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                <rect x="9" y="13" width="6" height="6" fill="currentColor" opacity="0.7"/>
+              </svg>
+              <span data-i18n="garage">রিকশা গ্যারেজ</span>
+            </button>
+            <button type="button" class="btn-vintage btn-secondary" id="btn-achievements">
+              <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+                <circle cx="12" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M9 14l-1.5 7 4.5-2.5L16.5 21 15 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+              <span data-i18n="achievements">অর্জন</span>
+            </button>
+            <button type="button" class="btn-vintage btn-secondary" id="btn-howto">
+              <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M9.5 9.5a2.5 2.5 0 114.2 1.8c-.9.7-1.7 1.2-1.7 2.5M12 17h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <span data-i18n="howToPlay">কিভাবে খেলবে</span>
+            </button>
+            <button type="button" class="btn-vintage btn-secondary" id="btn-settings">
+              <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+                <circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+              </svg>
+              <span data-i18n="settings">সেটিংস</span>
+            </button>
+            <button type="button" class="btn-vintage btn-secondary" id="btn-crafts">
+              <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+                <path d="M12 3l2.6 5.2L20 9l-4 3.9.9 5.5L12 15.8l-4.9 2.6.9-5.5L4 9l5.4-.8L12 3z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+              </svg>
+              <span data-i18n="crafts">কারুশিল্প</span>
+            </button>
+          </div>
+
+          <div class="menu-footer-note">
+            <span class="mode-chip" id="menu-active-mode-chip">অবিরাম যাত্রা</span>
+            <span class="site-credit">sakib.bond • 90s Bangladesh</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAMEPLAY HUD -->
+      <section id="hud-layer" class="hud-layer hidden" aria-label="Game HUD">
+        <div class="hud-top">
+          <div class="hud-stats">
+            <div class="hud-chip hud-score">
+              <span class="hud-chip-label" data-i18n="score">স্কোর</span>
+              <strong id="hud-score">0</strong>
+            </div>
+            <div class="hud-chip hud-distance">
+              <span class="hud-chip-label" data-i18n="distance">দূরত্ব</span>
+              <strong id="hud-distance">0m</strong>
+            </div>
+            <div class="hud-chip hud-coins">
+              <svg viewBox="0 0 20 20" class="hud-coin-svg" aria-hidden="true">
+                <circle cx="10" cy="10" r="8.5" fill="#F2C94C" stroke="#7A4F10" stroke-width="1.6"/>
+                <text x="10" y="13.5" text-anchor="middle" font-size="10" font-weight="800" fill="#7A4F10">৳</text>
+              </svg>
+              <strong id="hud-coins">0</strong>
+            </div>
+            <div class="hud-chip hud-mode-extra hidden" id="hud-mode-extra">
+              <span class="hud-chip-label" id="hud-extra-label">সময়</span>
+              <strong id="hud-extra-value">75s</strong>
+            </div>
+          </div>
+
+          <div class="hud-right-tools">
+            <button type="button" class="hud-icon-btn hud-horn-btn" id="btn-hud-horn" aria-label="Sound horn shout" title="Horn (H)">
+              <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
+                <path d="M4 10v4h4l5 4V6L8 10H4z" fill="#F2C94C" stroke="#1E4D3B" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M16 8.5c2 1.8 2 5.2 0 7M19 6c3.2 3.2 3.2 8.8 0 12" fill="none" stroke="#F4E7CE" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <button type="button" class="hud-icon-btn" id="btn-hud-bell" aria-label="Ring rickshaw bell" title="Bell">
+              <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
+                <path d="M12 4a6 6 0 00-6 6v4l-2 2v1h16v-1l-2-2v-4a6 6 0 00-6-6z" fill="#F2C94C" stroke="#1E4D3B" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M9.5 18.5a2.5 2.5 0 005 0" fill="none" stroke="#1E4D3B" stroke-width="1.8"/>
+              </svg>
+            </button>
+            <button type="button" class="hud-icon-btn" id="btn-hud-pause" aria-label="Pause game" title="Pause">
+              <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
+                <rect x="6" y="5" width="4.5" height="14" rx="1.2" fill="#F4E7CE"/>
+                <rect x="13.5" y="5" width="4.5" height="14" rx="1.2" fill="#F4E7CE"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Compact Environment & Power-up strip -->
+        <div class="hud-subbar">
+          <div class="hud-env-badge" id="hud-env-badge">
+            <span class="env-dot" aria-hidden="true"></span>
+            <span id="hud-env-name">পুরান ঢাকা</span>
+          </div>
+          <div class="hud-combo-badge hidden" id="hud-combo-badge" aria-live="polite">
+            <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+              <path d="M11 1L3 11h5l-1 8 8-10h-5l1-8z" fill="#F2C94C"/>
+            </svg>
+            <span id="hud-combo-text">2×</span>
+          </div>
+          <div class="hud-passenger-badge hidden" id="hud-passenger-badge">
+            <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+              <circle cx="10" cy="6" r="3.4" fill="#FFE259"/>
+              <path d="M4 17c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" fill="#FFFFFF"/>
+            </svg>
+            <span id="hud-passenger-stop">স্টপেজ: গুলিস্তান (+৳১০)</span>
+          </div>
+          <div class="hud-success-badge hidden" id="hud-success-badge">
+            <svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true">
+              <circle cx="10" cy="10" r="8.5" fill="#FFE259"/>
+              <path d="M6.2 10.2l2.6 2.6 5-5.4" fill="none" stroke="#123026" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="hud-success-count">0</span>
+          </div>
+          <div class="hud-chai-meter" id="hud-chai-meter" title="Chai Turbo Energy">
+            <span class="chai-label" data-i18n="chaiMeterLabel">চা জোর</span>
+            <div class="chai-bar"><div class="chai-bar-fill" id="hud-chai-fill"></div></div>
+          </div>
+          <div class="hud-wrongside-badge hidden" id="hud-wrongside-badge" data-i18n="wrongSideBadge">উল্টো পথ! ২×</div>
+          <div class="hud-lives hidden" id="hud-lives" aria-label="Lives"></div>
+          <div class="hud-powerups" id="hud-powerups" aria-live="polite"></div>
+        </div>
+
+        <!-- Banner flash (environment transition / tour checkpoint / combo) -->
+        <div class="hud-banner hidden" id="hud-banner" role="status" aria-live="polite">
+          <span class="hud-banner-title" id="hud-banner-title"></span>
+          <span class="hud-banner-sub" id="hud-banner-sub"></span>
+        </div>
+
+        <!-- Start Countdown -->
+        <div class="countdown-overlay hidden" id="countdown-overlay" aria-live="assertive">
+          <span id="countdown-text">3</span>
+        </div>
+
+        <!-- Portrait rotate hint (dismissible, never blocks play) -->
+        <div class="rotate-hint hidden" id="rotate-hint">
+          <span data-i18n="rotateHint">আরও বড় দৃশ্যের জন্য ফোন আড়াআড়ি ঘোরান</span>
+          <button type="button" id="btn-dismiss-rotate" aria-label="Dismiss">×</button>
+        </div>
+
+        <!-- Touch / Mobile Controls -->
+        <div class="touch-controls" id="touch-controls" aria-label="Touch steering controls">
+          <button type="button" class="touch-btn touch-left" id="btn-touch-left" aria-label="Move Left">
+            <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
+              <path d="M20 7L10 16l10 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button type="button" class="touch-btn touch-bell" id="btn-touch-bell" aria-label="Ring Bell">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M12 4a6 6 0 00-6 6v4l-2 2v1h16v-1l-2-2v-4a6 6 0 00-6-6z" fill="currentColor"/>
+              <circle cx="12" cy="19.5" r="2" fill="currentColor"/>
+            </svg>
+            <span data-i18n="bellShort">বেল</span>
+          </button>
+          <button type="button" class="touch-btn touch-horn" id="btn-touch-horn" aria-label="Sound Horn">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M4 10v4h4l5 4V6L8 10H4z" fill="currentColor"/>
+              <path d="M16.5 9c1.8 1.6 1.8 4.4 0 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span data-i18n="hornLabel">হর্ন</span>
+          </button>
+          <button type="button" class="touch-btn touch-boost" id="btn-touch-boost" aria-label="Boost">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor"/>
+            </svg>
+            <span data-i18n="boostLabel">টান!</span>
+          </button>
+          <button type="button" class="touch-btn touch-right" id="btn-touch-right" aria-label="Move Right">
+            <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
+              <path d="M12 7l10 9-10 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- PAUSE MODAL -->
+      <div id="pause-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+        <div class="modal-card modal-compact">
+          <h2 id="pause-title" class="modal-title" data-i18n="paused">খেলা বিরতি</h2>
+          <p class="modal-subtitle" id="pause-mode-sub"></p>
+          <div class="pause-toggles">
+            <button type="button" class="toggle-chip" id="btn-pause-sfx">
+              <span data-i18n="sfx">সাউন্ড এফেক্ট</span>: <strong id="pause-sfx-state">ON</strong>
+            </button>
+            <button type="button" class="toggle-chip" id="btn-pause-music">
+              <span data-i18n="music">মিউজিক</span>: <strong id="pause-music-state">ON</strong>
+            </button>
+          </div>
+          <div class="modal-btn-stack">
+            <button type="button" class="btn-vintage btn-play" id="btn-resume" data-i18n="resume">আবার শুরু</button>
+            <button type="button" class="btn-vintage btn-secondary" id="btn-restart" data-i18n="restart">পুনরায় খেলো</button>
+            <button type="button" class="btn-vintage btn-outline" id="btn-pause-menu" data-i18n="mainMenu">মূল মেনু</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAME OVER — VINTAGE NEWSPAPER FRONT PAGE (`দৈনিক রিকশা বার্তা`) -->
+      <div id="gameover-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+        <div class="modal-card modal-gameover newspaper-card">
+          <div class="newspaper-masthead">
+            <div class="paper-rule-top"></div>
+            <div class="paper-brand" data-i18n="paperMasthead">দৈনিক রিকশা বার্তা</div>
+            <div class="paper-edition" data-i18n="paperEdition">১৯৯৪ সংখ্যা • ঢাকার রাস্তার খবর</div>
+            <div class="paper-rule-bottom"></div>
+          </div>
+          <div id="new-record-badge" class="new-record-badge hidden" data-i18n="newRecord">নতুন রেকর্ড!</div>
+          <h2 id="gameover-title" class="newspaper-headline">মামার চা খেয়ে ওস্তাদ রাস্তায় তুললেন ঝড়!</h2>
+          <p class="gameover-message" id="gameover-message">অসাধারণ চালিয়েছো!</p>
+
+          <div class="gameover-stats-grid newspaper-stats">
+            <div class="go-stat">
+              <span data-i18n="finalScore">চূড়ান্ত স্কোর</span>
+              <strong id="go-score">0</strong>
+            </div>
+            <div class="go-stat">
+              <span data-i18n="distance">দূরত্ব</span>
+              <strong id="go-distance">0m</strong>
+            </div>
+            <div class="go-stat">
+              <span data-i18n="coinsCollected">সংগৃহীত কয়েন</span>
+              <strong id="go-coins">0</strong>
+            </div>
+            <div class="go-stat">
+              <span data-i18n="passengersDropped">যাত্রী পৌঁছেছে</span>
+              <strong id="go-passengers">0</strong>
+            </div>
+            <div class="go-stat go-stat-best go-stat-span2">
+              <span data-i18n="bestScore">সর্বোচ্চ স্কোর</span>
+              <strong id="go-best">0</strong>
+            </div>
+          </div>
+
+          <div class="go-summary-note" id="go-mode-note"></div>
+
+          <div class="modal-btn-stack">
+            <button type="button" class="btn-vintage btn-play" id="btn-go-retry" data-i18n="retry">আবার খেলো</button>
+            <div class="modal-btn-row">
+              <button type="button" class="btn-vintage btn-secondary" id="btn-go-share" data-i18n="shareScore">স্কোর শেয়ার</button>
+              <button type="button" class="btn-vintage btn-secondary" id="btn-go-download" data-i18n="saveCard">কার্ড সেভ</button>
+            </div>
+            <button type="button" class="btn-vintage btn-outline" id="btn-go-menu" data-i18n="mainMenu">মূল মেনু</button>
+          </div>
+          <div class="share-feedback" id="share-feedback" aria-live="polite"></div>
+          <div class="paper-footer" id="go-paper-footer" data-i18n="paperFooter">মুদ্রিত: পুরান ঢাকা • sakib.bond</div>
+        </div>
+      </div>
+
+      <!-- GAME MODES MODAL -->
+      <div id="modes-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modes-title">
+        <div class="modal-card modal-wide">
+          <div class="modal-header">
+            <h2 id="modes-title" class="modal-title" data-i18n="modesTitle">গেম মোড বাছাই করো</h2>
+            <button type="button" class="modal-close" data-close="modes-modal" aria-label="Close">×</button>
+          </div>
+          <div class="modes-grid" id="modes-grid"></div>
+        </div>
+      </div>
+
+      <!-- GARAGE MODAL -->
+      <div id="garage-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="garage-title">
+        <div class="modal-card modal-wide">
+          <div class="modal-header">
+            <div>
+              <h2 id="garage-title" class="modal-title" data-i18n="garage">রিকশা গ্যারেজ</h2>
+              <p class="modal-subtitle" data-i18n="garageSub">নব্বইয়ের স্টাইলের হাতে আঁকা রিকশা বেছে নাও</p>
+            </div>
+            <div class="garage-balance">
+              <svg viewBox="0 0 20 20" class="hud-coin-svg" aria-hidden="true">
+                <circle cx="10" cy="10" r="8.5" fill="#F2C94C" stroke="#7A4F10" stroke-width="1.6"/>
+                <text x="10" y="13.5" text-anchor="middle" font-size="10" font-weight="800" fill="#7A4F10">৳</text>
+              </svg>
+              <strong id="garage-coins">0</strong>
+            </div>
+            <button type="button" class="modal-close" data-close="garage-modal" aria-label="Close">×</button>
+          </div>
+          <div class="garage-grid" id="garage-grid"></div>
+        </div>
+      </div>
+
+      <!-- BANGLADESHI CRAFTS & HERITAGE MODAL -->
+      <div id="crafts-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="crafts-title">
+        <div class="modal-card modal-wide">
+          <div class="modal-header">
+            <div>
+              <h2 id="crafts-title" class="modal-title" data-i18n="craftsTitle">বাংলার ঐতিহ্য ও কারুশিল্প</h2>
+              <p class="modal-subtitle" data-i18n="craftsSub">ট্যাপ করে শব্দ শোনো ও রিকশায় সজ্জা হিসেবে ঝোলাও!</p>
+            </div>
+            <div class="garage-balance" title="Crafts Collected">
+              <strong id="crafts-progress-text">1 / 12</strong>
+            </div>
+            <button type="button" class="modal-close" data-close="crafts-modal" aria-label="Close">×</button>
+          </div>
+          <div class="crafts-grid" id="crafts-grid"></div>
+        </div>
+      </div>
+
+      <!-- BANGLADESH LOCAL LEADERBOARD MODAL (64 Districts) -->
+      <div id="leaderboard-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+        <div class="modal-card modal-wide">
+          <div class="modal-header">
+            <div>
+              <h2 id="lb-title" class="modal-title" data-i18n="lbTitle">বাংলাদেশ লিডারবোর্ড</h2>
+              <p class="modal-subtitle" data-i18n="lbSub">এই ডিভাইসে সেরা চালকদের তালিকা (লোকাল র‍্যাঙ্কিং • ৬৪ জেলা)</p>
+            </div>
+            <button type="button" class="modal-close" data-close="leaderboard-modal" aria-label="Close">×</button>
+          </div>
+
+          <div class="lb-profile-box">
+            <div class="lb-field">
+              <label for="lb-name-input" data-i18n="lbNameLabel">তোমার নাম</label>
+              <input type="text" id="lb-name-input" maxlength="22" class="vintage-input" placeholder="নাম লিখো">
+            </div>
+            <div class="lb-field">
+              <label for="lb-district-select" data-i18n="lbDistrictLabel">জেলা</label>
+              <select id="lb-district-select" class="vintage-select"></select>
+            </div>
+            <button type="button" class="btn-vintage btn-play lb-save-btn" id="btn-lb-save" data-i18n="lbSaveProfile">সেভ করো</button>
+          </div>
+
+          <div class="lb-filter-row">
+            <span class="lb-local-note" data-i18n="lbLocalNote">সব র‍্যাঙ্কিং কেবল এই ব্রাউজারে সেভ থাকে।</span>
+            <select id="lb-filter-district" class="vintage-select lb-filter-select" aria-label="Filter by district"></select>
+          </div>
+
+          <div class="lb-list" id="lb-list"></div>
+        </div>
+      </div>
+
+      <!-- DAILY CHALLENGES MODAL -->
+      <div id="challenges-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="challenges-title">
+        <div class="modal-card modal-wide">
+          <div class="modal-header">
+            <div>
+              <h2 id="challenges-title" class="modal-title" data-i18n="challengesTitle">আজকের মজার চ্যালেঞ্জ</h2>
+              <p class="modal-subtitle" data-i18n="challengesSub">ছোট লক্ষ্য পূরণ করো, জিতে নাও অতিরিক্ত টাকা কয়েন!</p>
+            </div>
+            <button type="button" class="modal-close" data-close="challenges-modal" aria-label="Close">×</button>
+          </div>
+          <div class="challenges-list" id="challenges-list"></div>
+        </div>
+      </div>
+
+      <!-- ACHIEVEMENTS MODAL -->
+      <div id="achievements-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="achievements-title">
+        <div class="modal-card modal-wide">
+          <div class="modal-header">
+            <div>
+              <h2 id="achievements-title" class="modal-title" data-i18n="achievements">অর্জনসমূহ</h2>
+              <p class="modal-subtitle" id="achievements-progress-text">0 / 10</p>
+            </div>
+            <button type="button" class="modal-close" data-close="achievements-modal" aria-label="Close">×</button>
+          </div>
+          <div class="achievements-grid" id="achievements-grid"></div>
+        </div>
+      </div>
+
+      <!-- HOW TO PLAY MODAL -->
+      <div id="howto-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+        <div class="modal-card modal-wide">
+          <div class="modal-header">
+            <h2 id="howto-title" class="modal-title" data-i18n="howToPlay">কিভাবে খেলবে</h2>
+            <button type="button" class="modal-close" data-close="howto-modal" aria-label="Close">×</button>
+          </div>
+          <div class="howto-sections">
+            <div class="howto-box">
+              <h3 data-i18n="howtoDesktopTitle">কম্পিউটার / কীবোর্ড</h3>
+              <ul>
+                <li data-i18n="howtoDesktop1">← / A বা → / D চেপে লেন পরিবর্তন করো।</li>
+                <li data-i18n="howtoDesktop2">B চেপে রিকশার বেল বাজাও।</li>
+                <li data-i18n="howtoDesktop3">Space অথবা Esc চেপে বিরতি নাও।</li>
+              </ul>
+            </div>
+            <div class="howto-box">
+              <h3 data-i18n="howtoMobileTitle">মোবাইল / টাচ</h3>
+              <ul>
+                <li data-i18n="howtoMobile1">নিচের বড় বাম ও ডান বাটনে ট্যাপ করো।</li>
+                <li data-i18n="howtoMobile2">অথবা রাস্তার ওপর বামে-ডানে সোয়াইপ করো।</li>
+                <li data-i18n="howtoMobile3">ডান দিকের ওপরের বাটনে বিরতি দাও।</li>
+              </ul>
+            </div>
+          </div>
+          <h3 class="howto-subhead" data-i18n="powerupsTitle">পাওয়ার-আপসমূহ</h3>
+          <div class="howto-powerups-grid" id="howto-powerups-grid"></div>
+          <div class="howto-footer">
+            <button type="button" class="btn-vintage btn-play" data-close="howto-modal" data-i18n="gotIt">বুঝেছি</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS MODAL -->
+      <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="modal-card modal-compact">
+          <div class="modal-header">
+            <h2 id="settings-title" class="modal-title" data-i18n="settings">সেটিংস</h2>
+            <button type="button" class="modal-close" data-close="settings-modal" aria-label="Close">×</button>
+          </div>
+          <div class="settings-list">
+            <div class="setting-row">
+              <label for="setting-language" data-i18n="language">ভাষা</label>
+              <div class="segmented-control" role="group" aria-label="Language">
+                <button type="button" class="seg-btn" data-lang="bn">বাংলা</button>
+                <button type="button" class="seg-btn" data-lang="en">English</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <span data-i18n="music">মিউজিক</span>
+              <button type="button" class="switch-btn" id="setting-music" role="switch" aria-checked="true">
+                <span class="switch-knob"></span>
+              </button>
+            </div>
+            <div class="setting-row">
+              <span data-i18n="sfx">সাউন্ড এফেক্ট</span>
+              <button type="button" class="switch-btn" id="setting-sfx" role="switch" aria-checked="true">
+                <span class="switch-knob"></span>
+              </button>
+            </div>
+            <div class="setting-row setting-row-stack">
+              <div class="setting-row-top">
+                <label for="setting-volume" data-i18n="volume">ভলিউম</label>
+                <span id="setting-volume-val">75%</span>
+              </div>
+              <input type="range" id="setting-volume" min="0" max="100" step="5" value="75" class="vintage-range">
+            </div>
+            <div class="setting-row">
+              <label for="setting-quality" data-i18n="graphicsQuality">গ্রাফিক্স মান</label>
+              <select id="setting-quality" class="vintage-select">
+                <option value="high" data-i18n="qualityHigh">উচ্চ</option>
+                <option value="medium" data-i18n="qualityMedium">মাঝারি</option>
+                <option value="low" data-i18n="qualityLow">হালকা (ফাস্ট)</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <label for="setting-sensitivity" data-i18n="sensitivity">সোয়াইপ সংবেদনশীলতা</label>
+              <select id="setting-sensitivity" class="vintage-select">
+                <option value="low" data-i18n="sensLow">কম</option>
+                <option value="medium" data-i18n="sensMedium">মাঝারি</option>
+                <option value="high" data-i18n="sensHigh">বেশি</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <span data-i18n="reducedMotion">কম অ্যানিমেশন</span>
+              <button type="button" class="switch-btn" id="setting-reduced-motion" role="switch" aria-checked="false">
+                <span class="switch-knob"></span>
+              </button>
+            </div>
+            <div class="setting-stats-line" id="settings-lifetime-stats"></div>
+            <div class="setting-danger-zone">
+              <button type="button" class="btn-vintage btn-danger" id="btn-reset-progress" data-i18n="resetProgress">সব অগ্রগতি মুছুন</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESET CONFIRM MODAL -->
+      <div id="confirm-reset-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-reset-title">
+        <div class="modal-card modal-compact">
+          <h2 id="confirm-reset-title" class="modal-title" data-i18n="resetConfirmTitle">নিশ্চিত কি?</h2>
+          <p class="modal-subtitle" data-i18n="resetConfirmDesc">সর্বোচ্চ স্কোর, কয়েন, আনলক করা রিকশা ও অর্জন সব মুছে যাবে।</p>
+          <div class="modal-btn-row">
+            <button type="button" class="btn-vintage btn-outline" data-close="confirm-reset-modal" data-i18n="cancel">বাতিল</button>
+            <button type="button" class="btn-vintage btn-danger" id="btn-confirm-reset" data-i18n="confirmDelete">হ্যাঁ, মুছে ফেলো</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACHIEVEMENT TOAST -->
+      <div id="toast-container" class="toast-container" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <!-- Hidden offscreen canvas for downloadable score card -->
+  <canvas id="share-card-canvas" width="900" height="520" class="hidden" aria-hidden="true"></canvas>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

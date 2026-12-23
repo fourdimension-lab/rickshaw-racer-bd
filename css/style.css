@@ -1,0 +1,335 @@
+/* Rickshaw Racer BD — Vintage 1990s Bangladesh Design System */
+:root {
+  /* Core retro palette */
+  --mustard: #D99B26;
+  --gold: #F2C94C;
+  --gold-deep: #A66E12;
+  --bottle-green: #1E4D3B;
+  --bottle-green-dark: #123026;
+  --brick-red: #B8402F;
+  --brick-red-dark: #8A2B1D;
+  --turquoise: #2A8C82;
+  --turquoise-light: #46B1A6;
+  --cream: #F4E7CE;
+  --paper: #E5D2AE;
+  --brick-orange: #C96838;
+  --dusty-brown: #6E4B32;
+  --sky-blue: #7DB0C6;
+  --ink: #1D2620;
+  --ink-soft: #4A3F32;
+
+  /* UI radii & borders */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-hard: 0 4px 0 rgba(18, 48, 38, 0.85);
+  --shadow-card: 0 10px 30px rgba(18, 38, 30, 0.42), 0 4px 0 rgba(18, 48, 38, 0.9);
+  --font-main: 'Hind Siliguri', 'Baloo Da 2', 'Nirmala UI', 'Vrinda', system-ui, -apple-system, sans-serif;
+  --font-display: 'Baloo Da 2', 'Hind Siliguri', 'Nirmala UI', system-ui, sans-serif;
+  --font-poster: 'Tiro Bangla', 'Baloo Da 2', 'Hind Siliguri', Georgia, serif;
+
+  /* Safe areas */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #1A352B;
+  color: var(--ink);
+  font-family: var(--font-main);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Subtle SVG fractal grain overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+body.low-quality .film-grain,
+body.reduced-motion .film-grain {
+  display: none;
+}
+
+/* Loading Screen */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 35%, #E8CFA6 0%, #C9955A 48%, #1E4D3B 100%);
+  padding: 20px;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.loading-screen.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loading-card {
+  width: min(380px, 92vw);
+  text-align: center;
+  background: var(--cream);
+  border: 4px solid var(--bottle-green);
+  border-radius: var(--radius-lg);
+  padding: 24px 22px 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.loading-logo {
+  width: min(290px, 82%);
+  height: auto;
+  display: block;
+  margin: 0 auto 8px;
+}
+
+.loading-tagline {
+  margin: 0 0 14px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--bottle-green);
+}
+
+.loading-wheel-track {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.loading-wheel-spinner {
+  width: 44px;
+  height: 44px;
+  animation: spinWheel 1.15s linear infinite;
+}
+
+@keyframes spinWheel {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.loading-bar-wrap {
+  width: 100%;
+  height: 10px;
+  background: var(--paper);
+  border: 2px solid var(--bottle-green);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.loading-bar-fill {
+  height: 100%;
+  width: 15%;
+  background: linear-gradient(90deg, var(--brick-red), var(--mustard), var(--turquoise));
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.loading-status {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--dusty-brown);
+}
+
+/* App & Canvas Stage */
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.stage-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #2C4C3E;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* Shared Retro Vintage Buttons */
+.btn-vintage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 3px solid var(--bottle-green-dark);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--bottle-green-dark);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease, filter 0.15s ease;
+  text-decoration: none;
+}
+
+.btn-vintage:hover {
+  filter: brightness(1.04);
+}
+
+.btn-vintage:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--bottle-green-dark);
+}
+
+.btn-vintage:focus-visible,
+.icon-btn:focus-visible,
+.hud-icon-btn:focus-visible,
+.touch-btn:focus-visible,
+.modal-close:focus-visible,
+.seg-btn:focus-visible,
+.switch-btn:focus-visible,
+.vintage-select:focus-visible,
+.vintage-range:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.btn-icon {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.btn-play {
+  background: linear-gradient(180deg, #E8B130 0%, #D48E1D 100%);
+  color: var(--bottle-green-dark);
+  border-color: var(--bottle-green-dark);
+}
+
+.btn-secondary {
+  background: var(--cream);
+  color: var(--bottle-green);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--bottle-green);
+  border-color: var(--bottle-green);
+  box-shadow: 0 3px 0 rgba(30, 77, 59, 0.35);
+}
+
+.btn-danger {
+  background: var(--brick-red);
+  color: var(--cream);
+  border-color: var(--brick-red-dark);
+  box-shadow: 0 4px 0 var(--brick-red-dark);
+}
+
+.icon-svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+/* Reduced motion */
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.08s !important;
+}
+
+/* Achievement / Notification Toast */
+.toast-container {
+  position: fixed;
+  top: calc(16px + var(--safe-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  width: min(360px, 92vw);
+}
+
+.toast-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bottle-green);
+  color: var(--cream);
+  border: 3px solid var(--gold);
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: var(--shadow-card);
+  animation: toastSlide 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+.toast-item.toast-hide {
+  opacity: 0;
+  transform: translateY(-14px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--bottle-green-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.toast-text strong {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--gold);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.toast-text span {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+@keyframes toastSlide {
+  from { opacity: 0; transform: translateY(-20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

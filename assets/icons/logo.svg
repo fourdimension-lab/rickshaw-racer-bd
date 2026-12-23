@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 148" role="img" aria-label="Rickshaw Racer BD — 90s Street Rush">
+  <defs>
+    <linearGradient id="signBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E4D3B"/>
+      <stop offset="100%" stop-color="#143629"/>
+    </linearGradient>
+    <linearGradient id="ribbonRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C94A38"/>
+      <stop offset="100%" stop-color="#9A3022"/>
+    </linearGradient>
+    <filter id="hardShadow" x="-5%" y="-5%" width="112%" height="120%">
+      <feDropShadow dx="0" dy="5" stdDeviation="0" flood-color="#12261E" flood-opacity="0.72"/>
+    </filter>
+  </defs>
+  <!-- Decorative top crown lotus motif -->
+  <g transform="translate(210,18)">
+    <path d="M-38 8 Q-18 -8 0 -14 Q18 -8 38 8" fill="none" stroke="#D99B26" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-14 4 Q0 -15 14 4 Z" fill="#F2C94C" stroke="#1E4D3B" stroke-width="1.5"/>
+    <circle cx="0" cy="-2" r="3" fill="#B8402F"/>
+    <circle cx="-24" cy="4" r="3.2" fill="#2A8C82" stroke="#F4E7CE" stroke-width="1.2"/>
+    <circle cx="24" cy="4" r="3.2" fill="#2A8C82" stroke="#F4E7CE" stroke-width="1.2"/>
+  </g>
+  <!-- Main Vintage Enamel Signboard -->
+  <g filter="url(#hardShadow)">
+    <rect x="18" y="24" width="384" height="86" rx="16" fill="url(#signBg)" stroke="#F2C94C" stroke-width="4.5"/>
+    <rect x="27" y="33" width="366" height="68" rx="11" fill="none" stroke="#F4E7CE" stroke-width="1.8" stroke-dasharray="6 3" opacity="0.8"/>
+  </g>
+  <!-- Corner floral studs -->
+  <circle cx="38" cy="44" r="4" fill="#D99B26"/>
+  <circle cx="382" cy="44" r="4" fill="#D99B26"/>
+  <circle cx="38" cy="90" r="4" fill="#D99B26"/>
+  <circle cx="382" cy="90" r="4" fill="#D99B26"/>
+  <!-- Left & Right mini wheel accents -->
+  <g transform="translate(64,67)" stroke="#F2C94C" fill="none">
+    <circle r="15" stroke-width="2.2" opacity="0.32"/>
+    <circle r="5" stroke-width="1.5" opacity="0.4"/>
+    <line x1="-15" y1="0" x2="15" y2="0" stroke-width="1.2" opacity="0.3"/>
+    <line x1="0" y1="-15" x2="0" y2="15" stroke-width="1.2" opacity="0.3"/>
+  </g>
+  <g transform="translate(356,67)" stroke="#F2C94C" fill="none">
+    <circle r="15" stroke-width="2.2" opacity="0.32"/>
+    <circle r="5" stroke-width="1.5" opacity="0.4"/>
+    <line x1="-15" y1="0" x2="15" y2="0" stroke-width="1.2" opacity="0.3"/>
+    <line x1="0" y1="-15" x2="0" y2="15" stroke-width="1.2" opacity="0.3"/>
+  </g>
+  <!-- Title -->
+  <text x="210" y="64" text-anchor="middle" font-family="'Hind Siliguri','Segoe UI',system-ui,sans-serif" font-weight="800" font-size="33" letter-spacing="1.2" fill="#F4E7CE" stroke="#10241C" stroke-width="1">RICKSHAW</text>
+  <text x="210" y="96" text-anchor="middle" font-family="'Hind Siliguri','Segoe UI',system-ui,sans-serif" font-weight="800" font-size="25" letter-spacing="3.5" fill="#F2C94C">RACER BD</text>
+  <!-- Vintage Red Ribbon -->
+  <g filter="url(#hardShadow)">
+    <path d="M96 106 L324 106 L316 121 L324 136 L96 136 L104 121 Z" fill="url(#ribbonRed)" stroke="#F4E7CE" stroke-width="2"/>
+  </g>
+  <text x="210" y="126.5" text-anchor="middle" font-family="'Hind Siliguri','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="14" letter-spacing="2" fill="#F4E7CE">90s STREET RUSH</text>
+</svg>

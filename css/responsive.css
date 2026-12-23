@@ -1,0 +1,372 @@
+/* Dedicated Breakpoint Layouts: 320-599, 600-767, 768-1199, 1200+ */
+
+/* Desktop: 1200px and above */
+@media (min-width: 1200px) {
+  .side-panel {
+    display: flex;
+  }
+
+  .menu-center-card {
+    max-width: 470px;
+    padding: 18px 22px 16px;
+  }
+
+  .garage-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .crafts-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .hud-layer {
+    padding-left: 232px;
+    padding-right: 232px;
+  }
+
+  .touch-controls {
+    opacity: 0.72;
+    max-width: 420px;
+  }
+
+  body.using-keyboard .touch-controls {
+    display: none;
+  }
+
+  .rotate-hint {
+    display: none !important;
+  }
+}
+
+/* Laptop: 768px to 1199px */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .menu-center-card {
+    max-width: 460px;
+  }
+
+  .hud-chip strong {
+    font-size: 1.08rem;
+  }
+
+  .garage-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .crafts-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .touch-controls {
+    max-width: 520px;
+  }
+}
+
+/* Tablet: 600px to 767px */
+@media (min-width: 600px) and (max-width: 767px) {
+  .menu-center-card {
+    max-width: 440px;
+  }
+
+  .garage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hud-chip {
+    padding: 4px 9px;
+  }
+}
+
+/* Mobile: 320px to 599px */
+@media (max-width: 599px) {
+  .screen-overlay {
+    padding: calc(8px + var(--safe-top)) calc(10px + var(--safe-right)) calc(10px + var(--safe-bottom)) calc(10px + var(--safe-left));
+  }
+
+  .stat-pill {
+    padding: 4px 9px 4px 7px;
+    font-size: 0.8rem;
+  }
+
+  .stat-pill-label {
+    display: none;
+  }
+
+  .menu-center-card {
+    padding: 12px 12px 11px;
+    border-width: 3px;
+    border-radius: 18px;
+  }
+
+  .menu-logo {
+    width: min(260px, 86%);
+  }
+
+  .menu-tagline {
+    font-size: 0.86rem;
+    margin-bottom: 4px;
+  }
+
+  #menu-rickshaw-preview {
+    width: min(195px, 68%);
+  }
+
+  .menu-actions-primary .btn-play {
+    min-height: 48px;
+    font-size: 1.08rem;
+  }
+
+  .menu-actions-grid .btn-vintage {
+    min-height: 42px;
+    font-size: 0.84rem;
+    gap: 5px;
+    padding: 6px 8px;
+  }
+
+  .hud-layer {
+    padding: calc(8px + var(--safe-top)) calc(8px + var(--safe-right)) calc(10px + var(--safe-bottom)) calc(8px + var(--safe-left));
+  }
+
+  .hud-stats {
+    gap: 4px;
+    max-width: calc(100% - 88px);
+  }
+
+  .hud-chip {
+    padding: 3px 7px;
+    border-width: 2px;
+    border-radius: 9px;
+    gap: 4px;
+  }
+
+  .hud-chip-label {
+    font-size: 0.62rem;
+  }
+
+  .hud-chip strong {
+    font-size: 0.88rem;
+  }
+
+  .hud-icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .hud-env-badge {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+  }
+
+  .pu-pill {
+    min-width: 72px;
+    font-size: 0.68rem;
+    padding: 2px 6px;
+  }
+
+  .modes-grid,
+  .howto-sections,
+  .howto-powerups-grid,
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .garage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .challenge-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .lb-profile-box {
+    grid-template-columns: 1fr;
+  }
+
+  .challenge-btn {
+    width: 100%;
+  }
+
+  .menu-quote-bubble {
+    font-size: 0.78rem;
+    padding: 4px 10px;
+  }
+
+  .daily-challenge-pill {
+    font-size: 0.8rem;
+    min-height: 36px;
+  }
+
+  .modal-card {
+    padding: 14px;
+    border-width: 3px;
+    border-radius: 16px;
+  }
+
+  .modal-title {
+    font-size: 1.25rem;
+  }
+
+  .touch-controls {
+    gap: 6px;
+  }
+
+  .touch-left,
+  .touch-right {
+    width: clamp(72px, 26vw, 108px);
+    height: clamp(62px, 16vw, 76px);
+  }
+
+  .touch-bell,
+  .touch-horn,
+  .touch-boost {
+    width: 44px;
+    height: 46px;
+    font-size: 0.58rem;
+  }
+}
+
+/* Very narrow phones (<= 359px) */
+@media (max-width: 359px) {
+  .menu-center-card {
+    padding: 8px 10px 8px;
+  }
+
+  .menu-logo {
+    width: min(215px, 80%);
+  }
+
+  .menu-tagline {
+    font-size: 0.8rem;
+    margin-bottom: 2px;
+  }
+
+  #menu-rickshaw-preview {
+    width: 146px;
+  }
+
+  .menu-actions-primary {
+    margin-bottom: 6px;
+  }
+
+  .menu-actions-primary .btn-play {
+    min-height: 42px;
+    font-size: 1rem;
+  }
+
+  .menu-actions-grid {
+    gap: 5px;
+  }
+
+  .menu-actions-grid .btn-vintage {
+    min-height: 36px;
+    font-size: 0.76rem;
+    padding: 4px 5px;
+  }
+
+  .menu-footer-note {
+    margin-top: 6px;
+    font-size: 0.68rem;
+  }
+
+  .garage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hud-chip-label {
+    display: none;
+  }
+
+  .hud-distance {
+    order: 3;
+  }
+
+  .touch-left,
+  .touch-right {
+    width: 66px;
+    height: 58px;
+  }
+
+  .touch-bell,
+  .touch-horn,
+  .touch-boost {
+    width: 40px;
+    height: 44px;
+    font-size: 0.54rem;
+  }
+}
+
+/* Short / mobile landscape screens */
+@media (max-height: 500px) and (orientation: landscape) {
+  .menu-center-card {
+    padding: 8px 14px;
+    max-width: 560px;
+  }
+
+  .menu-hero-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .menu-logo {
+    width: 190px;
+    margin: 0;
+  }
+
+  .menu-rickshaw-badge {
+    display: none;
+  }
+
+  .daily-challenge-pill {
+    min-height: 32px;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+    margin: 4px 0;
+  }
+
+  .menu-actions-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .menu-actions-primary {
+    margin: 6px 0;
+  }
+
+  .menu-actions-primary .btn-play {
+    min-height: 40px;
+    font-size: 1rem;
+  }
+
+  .menu-actions-grid .btn-vintage {
+    min-height: 36px;
+    font-size: 0.8rem;
+  }
+
+  .menu-footer-note {
+    margin-top: 6px;
+  }
+
+  .touch-controls {
+    max-width: 100%;
+    padding-bottom: 0;
+  }
+
+  .touch-left,
+  .touch-right {
+    width: 84px;
+    height: 60px;
+  }
+
+  .touch-bell {
+    width: 52px;
+    height: 48px;
+  }
+
+  .rotate-hint {
+    display: none !important;
+  }
+}
